@@ -7,13 +7,14 @@
 **Change one base in a real human gene and follow it all the way to the fold: the codon, the protein, the decay rule that decides whether the protein is ever built, and the residue it lands on in the predicted structure.**
 
 [![demo](https://img.shields.io/badge/demo-mutationscope-2e9e4f)](https://aivietnam-aio-felixdoit.github.io/mutationscope/)
+[![demo video](https://img.shields.io/badge/demo%20video-2%20min-ff0000?logo=youtube&logoColor=white)](https://youtu.be/YyDyUSkZoKA)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![3Dmol.js](https://img.shields.io/badge/3Dmol.js-2-1b6fd4)](https://3dmol.csb.pitt.edu/)
 [![GenomeX](https://img.shields.io/badge/GenomeX-2026-d23b2e)](https://genomex2026.devpost.com/)
 [![licence](https://img.shields.io/badge/licence-MIT-10211c)](LICENSE)
 
 - **[Live demo](https://aivietnam-aio-felixdoit.github.io/mutationscope/)**: runs in the browser, no account, no install
+- **[Demo video](https://youtu.be/YyDyUSkZoKA)** (2 min 02 s): the sickle cell base, a BRCA1 frameshift, and the evidence check
 - Built from scratch during **[GenomeX 2026](https://genomex2026.devpost.com/)** (Devpost, submitted December 26, 2026)
 - Six real human genes, read from Ensembl at build time, with structures from AlphaFold
 - Themes: Genetics and Heredity, Genomics and Bioinformatics, Genetic Disorders
