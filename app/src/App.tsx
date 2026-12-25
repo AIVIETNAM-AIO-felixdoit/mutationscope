@@ -400,7 +400,7 @@ function VariantInput({
         )}
       </div>
       {error && (
-        <p className="mt-2 max-w-[62ch] text-[13px] leading-relaxed text-base-t">{error}</p>
+        <p className="mt-2 max-w-[62ch] text-[13px] leading-relaxed text-signal">{error}</p>
       )}
     </form>
   )

@@ -61,7 +61,7 @@ export function ConsequencePanel({ gene, consequence }: Props) {
           <span className="font-mono text-[13px] tabular">
             {consequence.mutantLength} / {consequence.referenceLength} aa
             {consequence.lengthChange !== 0 && (
-              <span className={consequence.lengthChange < 0 ? 'text-base-t' : 'text-base-g'}>
+              <span className={consequence.lengthChange < 0 ? 'text-signal' : 'text-signal-up'}>
                 {' '}
                 ({consequence.lengthChange > 0 ? '+' : ''}
                 {consequence.lengthChange})
@@ -99,7 +99,7 @@ export function ConsequencePanel({ gene, consequence }: Props) {
             {consequence.nmd.reason}
           </p>
           {junction !== null && consequence.nmd.distance !== null && (
-            <dl className="mt-3 flex flex-wrap gap-x-7 gap-y-1.5 font-mono text-[12px] tabular">
+            <dl className="mt-3 grid grid-flow-col grid-rows-2 auto-cols-max gap-x-7 gap-y-0.5 font-mono text-[12px] tabular">
               <Fact label="Last exon junction" value={`c.${junction}`} />
               <Fact
                 label="New stop at"
@@ -127,7 +127,7 @@ export function ConsequencePanel({ gene, consequence }: Props) {
           <p className="mt-2 max-w-full break-all font-mono text-[13px] leading-relaxed">
             <span className="text-ink-faint">…{consequence.mutantPeptide.slice(Math.max(0, consequence.residue - 6), consequence.residue - 1)}</span>
             <span className="bg-[#f3eddc] text-ink">{consequence.newTail}</span>
-            <span className="text-base-t">{consequence.nmd.predicted !== null ? ' ■' : ''}</span>
+            <span className="text-signal">{consequence.nmd.predicted !== null ? ' ■' : ''}</span>
           </p>
           <p className="mt-2 text-[12px] text-ink-faint">
             {consequence.newTail.length} residues of sequence the gene was never meant to make,
@@ -141,10 +141,10 @@ export function ConsequencePanel({ gene, consequence }: Props) {
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div>
+    <>
       <dt className="font-sans text-[11px] text-ink-faint">{label}</dt>
-      <dd className="mt-0.5">{value}</dd>
-    </div>
+      <dd>{value}</dd>
+    </>
   )
 }
 

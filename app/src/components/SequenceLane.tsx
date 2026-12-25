@@ -150,7 +150,7 @@ export function SequenceLane({ gene, consequence, anchor, onSubstitute }: Props)
 
                 <span
                   className={`mt-1 text-center font-mono text-[12px] ${
-                    refIsStop ? 'text-base-t' : 'text-ink-soft'
+                    refIsStop ? 'text-signal' : 'text-ink-soft'
                   }`}
                   title={aa(codon.refAa).name}
                 >
@@ -179,7 +179,7 @@ export function SequenceLane({ gene, consequence, anchor, onSubstitute }: Props)
                     <span
                       className={`mt-1 text-center font-mono text-[12px] ${
                         isStop
-                          ? 'font-semibold text-base-t'
+                          ? 'font-semibold text-signal'
                           : codon.mutAa !== codon.refAa
                             ? 'font-semibold text-ink'
                             : 'text-ink-faint'

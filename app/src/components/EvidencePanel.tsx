@@ -303,7 +303,7 @@ function PredictorBlock({
           </div>
 
           {(picked?.siftPrediction || picked?.polyphenPrediction) && (
-            <dl className="mt-3.5 flex flex-wrap gap-x-8 gap-y-2">
+            <dl className="mt-3.5 grid grid-flow-col grid-rows-2 auto-cols-max gap-x-8 gap-y-1">
               {picked.siftPrediction && (
                 <Score
                   name="SIFT"
@@ -351,17 +351,17 @@ function Score({
   hint: string
 }) {
   return (
-    <div className="max-w-[15rem]">
-      <dt className="text-[11px] text-ink-faint">{name}</dt>
-      <dd className="mt-0.5 text-[13px] text-ink">
+    <>
+      <dt className="max-w-[15rem] text-[11px] text-ink-faint">{name}</dt>
+      <dd className="max-w-[15rem] text-[13px] text-ink">
         {value.replace(/_/g, ' ')}
         {typeof score === 'number' && (
           <span className="ml-1.5 font-mono text-[12px] text-ink-soft tabular">
             {score.toFixed(2)}
           </span>
         )}
+        <span className="mt-1 block text-[11px] leading-snug text-ink-faint">{hint}</span>
       </dd>
-      <p className="mt-1 text-[11px] leading-snug text-ink-faint">{hint}</p>
-    </div>
+    </>
   )
 }

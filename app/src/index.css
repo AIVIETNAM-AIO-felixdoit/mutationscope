@@ -11,7 +11,7 @@
   --color-paper: #fbfcfa;
   --color-ink: #10211c;
   --color-ink-soft: #4a5e57;
-  --color-ink-faint: #63716b;
+  --color-ink-faint: #5d6a65;
   --color-rule: #d8ded7;
   --color-rule-soft: #e7ebe5;
 
@@ -19,6 +19,9 @@
   --color-base-c: #1b6fd4;
   --color-base-g: #b07d00;
   --color-base-t: #d23b2e;
+  /* Same hues as the base colours, dark enough to pass WCAG AA as running text. */
+  --color-signal: #c2362a;
+  --color-signal-up: #8b6200;
 
   --color-deep: #15302a;
   --color-deep-2: #0c201b;
