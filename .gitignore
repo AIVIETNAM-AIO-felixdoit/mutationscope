@@ -3,3 +3,19 @@ dist/
 .vercel/
 .DS_Store
 *.local
+
+# video working files
+video/hf/.hyperframes/artifacts/
+video/vo_bak/
+video/clips/
+video/*.log
+
+video/raw/
+video/trim/
+video/hf/*.log
+video/hf/renders/
+video/hf/.hyperframes/render-outputs.json
+video/*.mp4
+video/
+app/shots/
+app/shots-live/
