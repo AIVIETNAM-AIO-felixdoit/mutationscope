@@ -69,6 +69,9 @@ export function StructureView({
 
         if (!viewer.current) {
           viewer.current = ($3Dmol as any).createViewer(host.current, {
+            // 3Dmol copies this straight onto the <canvas> it creates; without it
+            // the canvas is rendered with id="undefined".
+            id: 'structure-viewer-canvas',
             backgroundColor: '#15302a',
             antialias: true,
           }) as Viewer
@@ -164,7 +167,13 @@ export function StructureView({
 
   return (
     <div className="relative flex h-full min-h-0 flex-col bg-deep">
-      <div ref={host} className="relative min-h-0 flex-1" />
+      <div
+        ref={host}
+        id="structure-canvas-host"
+        role="img"
+        aria-label={`Predicted structure of ${gene.proteinName}, coloured by model confidence`}
+        className="relative min-h-0 flex-1"
+      />
 
       {status === 'loading' && (
         <div className="absolute inset-0 grid place-items-center bg-deep text-sm text-white/60">
