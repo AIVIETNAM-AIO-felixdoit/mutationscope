@@ -54,7 +54,7 @@ for (const g of new Set(NOTABLE.map((n) => n.gene))) {
   genes.set(g, JSON.parse(await readFile(join(G, `${g}.json`), 'utf8')))
 }
 
-console.log('Checking curated variants against VEP and ClinVar\n')
+console.log('Checking curated variants against Ensembl VEP\n(ClinVar matching is checked separately by verify-clinvar.mjs)\n')
 let problems = 0
 
 for (const n of NOTABLE) {
@@ -89,31 +89,11 @@ for (const n of NOTABLE) {
   const vepTerm = tc?.consequence_terms?.[0] ?? hit?.most_severe_consequence ?? 'n/a'
   const agree = vepTerm === local.term
 
-  const cv = await json(
-    `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&retmode=json&retmax=3&term=${encodeURIComponent(
-      `${gene.transcriptId}:${n.hgvs}`,
-    )}`,
-  )
-  await sleep(350)
-  const ids = cv?.esearchresult?.idlist ?? []
-  let clin = 'no ClinVar record'
-  if (ids.length) {
-    const sum = await json(
-      `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=clinvar&retmode=json&id=${ids.join(',')}`,
-    )
-    await sleep(350)
-    const rec = sum?.result?.[ids[0]]
-    clin =
-      rec?.germline_classification?.description ??
-      rec?.clinical_significance?.description ??
-      'record found, unclassified'
-  }
-
   if (!agree) problems++
   console.log(
     `${line} ${local.hgvsProtein.padEnd(22)} local=${local.term.padEnd(19)} vep=${String(
       vepTerm,
-    ).padEnd(19)} ${agree ? 'agree' : 'DISAGREE'}  clinvar="${clin}"`,
+    ).padEnd(19)} ${agree ? 'agree' : 'DISAGREE'}`,
   )
 }
 
