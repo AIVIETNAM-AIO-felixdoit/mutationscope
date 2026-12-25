@@ -10,13 +10,13 @@
 [![demo video](https://img.shields.io/badge/demo%20video-2%20min-ff0000?logo=youtube&logoColor=white)](https://youtu.be/YyDyUSkZoKA)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![GenomeX](https://img.shields.io/badge/GenomeX-2026-d23b2e)](https://genomex2026.devpost.com/)
+[![GenomeX](https://img.shields.io/badge/GenomeX-2026-d23b2e)](https://genomex.devpost.com/)
 [![licence](https://img.shields.io/badge/licence-MIT-10211c)](LICENSE)
 
 - **[Live demo](https://aivietnam-aio-felixdoit.github.io/mutationscope/)**: runs in the browser, no account, no install
 - **[Demo video](https://youtu.be/YyDyUSkZoKA)** (2 min 02 s): the sickle cell base, a BRCA1 frameshift, and the evidence check
 - **[Devpost submission](https://devpost.com/software/mutationscope)**: write-up, gallery and the materials archive
-- Built from scratch during **[GenomeX 2026](https://genomex2026.devpost.com/)** (Devpost, submitted December 26, 2026)
+- Built from scratch during **[GenomeX 2026](https://genomex.devpost.com/)** (Devpost, submitted December 26, 2026)
 - Six real human genes, read from Ensembl at build time, with structures from AlphaFold
 - Themes: Genetics and Heredity, Genomics and Bioinformatics, Genetic Disorders
 
