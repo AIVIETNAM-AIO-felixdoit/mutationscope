@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+/*
+  Palette note: the four base colours are the Sanger sequencing convention that
+  chromatogram software has used since the 1990s, so the sequence lane reads the
+  way a geneticist expects. Everything else stays quiet so those four carry the
+  colour.
+*/
+@theme {
+  --color-bench: #f2f4f1;
+  --color-paper: #fbfcfa;
+  --color-ink: #10211c;
+  --color-ink-soft: #4a5e57;
+  --color-ink-faint: #7c8d86;
+  --color-rule: #d8ded7;
+  --color-rule-soft: #e7ebe5;
+
+  --color-base-a: #2e9e4f;
+  --color-base-c: #1b6fd4;
+  --color-base-g: #b07d00;
+  --color-base-t: #d23b2e;
+
+  --color-deep: #0b1a16;
+  --color-deep-2: #12302a;
+
+  --color-flag: #d23b2e;
+  --color-calm: #2e9e4f;
+  --color-unsure: #b07d00;
+
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'IBM Plex Serif', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bench);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible focus everywhere, not just where a component remembered it. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: #cfe3d6;
+  }
+}
+
+@layer utilities {
+  .rule-grid {
+    background-image: linear-gradient(var(--color-rule-soft) 1px, transparent 1px);
+    background-size: 100% 28px;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The sequence lane is dense; keep its scrollbar from stealing attention. */
+.lane-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+.lane-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.lane-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-rule);
+  border-radius: 4px;
+}
+.lane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
