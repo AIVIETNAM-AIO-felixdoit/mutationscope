@@ -2,7 +2,7 @@
   {
     "symbol": "HBB",
     "proteinName": "Hemoglobin subunit beta",
-    "blurb": "Carries oxygen in red blood cells. A single base change at codon 6 causes sickle cell disease — the first human disease ever traced to a specific molecular defect.",
+    "blurb": "Carries oxygen in red blood cells. One base change swaps a single amino acid and causes sickle cell disease, the first human illness ever traced to a specific molecular defect. Older papers call that change Glu6Val because they count from the mature protein; counted from the starting methionine, as here and in clinical reports, it is position 7.",
     "topic": "Genetic disorders",
     "transcriptId": "ENST00000335295",
     "transcriptLabel": "Ensembl canonical",
@@ -17,7 +17,7 @@
   {
     "symbol": "CFTR",
     "proteinName": "Cystic fibrosis transmembrane conductance regulator",
-    "blurb": "A chloride channel in the cell membrane. Deleting three bases removes phenylalanine 508 and the protein never folds correctly — the most common cause of cystic fibrosis.",
+    "blurb": "A chloride channel in the cell membrane. Deleting three bases removes one phenylalanine without breaking the reading frame, and the protein still never folds correctly. It is the most common cause of cystic fibrosis.",
     "topic": "Genetic disorders",
     "transcriptId": "ENST00000003084",
     "transcriptLabel": "Ensembl canonical",
@@ -32,7 +32,7 @@
   {
     "symbol": "TP53",
     "proteinName": "Cellular tumor antigen p53",
-    "blurb": "The tumour suppressor mutated in roughly half of all human cancers. Most changes cluster in the DNA-binding domain rather than destroying the whole protein.",
+    "blurb": "The tumour suppressor altered in roughly half of all human cancers. Most changes cluster in the region that grips DNA rather than destroying the whole protein, which is why so many of them are single amino acid swaps.",
     "topic": "Genomics",
     "transcriptId": "ENST00000269305",
     "transcriptLabel": "Ensembl canonical",
@@ -47,7 +47,7 @@
   {
     "symbol": "BRCA1",
     "proteinName": "Breast cancer type 1 susceptibility protein",
-    "blurb": "Repairs double-strand breaks in DNA. Frameshift variants that truncate the protein early raise lifetime cancer risk; many missense changes remain of uncertain significance.",
+    "blurb": "Repairs double-strand breaks in DNA. Changes that shift the reading frame end the protein early and raise lifetime cancer risk, while many single amino acid swaps remain of uncertain significance.",
     "topic": "Genomics",
     "transcriptId": "ENST00000357654",
     "transcriptLabel": "Ensembl canonical",
@@ -62,7 +62,7 @@
   {
     "symbol": "PAH",
     "proteinName": "Phenylalanine-4-hydroxylase",
-    "blurb": "Breaks down phenylalanine from food. Loss of this enzyme causes phenylketonuria, one of the first conditions ever added to newborn screening.",
+    "blurb": "Breaks down phenylalanine from food. Loss of this enzyme causes phenylketonuria, one of the first conditions ever added to newborn screening anywhere in the world.",
     "topic": "Heredity",
     "transcriptId": "ENST00000553106",
     "transcriptLabel": "Ensembl canonical",
@@ -77,7 +77,7 @@
   {
     "symbol": "G6PD",
     "proteinName": "Glucose-6-phosphate 1-dehydrogenase",
-    "blurb": "Protects red blood cells from oxidative damage. Deficiency alleles stay common across the Mediterranean, Africa and Asia because they also blunt malaria.",
+    "blurb": "Protects red blood cells from oxidative damage. Deficiency alleles stay common around the Mediterranean, across Africa and into Asia because carrying one also blunts malaria.",
     "topic": "Evolutionary genetics",
     "transcriptId": "ENST00000393562",
     "transcriptLabel": "Ensembl canonical",

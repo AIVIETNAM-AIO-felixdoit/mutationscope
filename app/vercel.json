@@ -1,6 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/af/:path*", "destination": "https://alphafold.ebi.ac.uk/:path*" },
-    { "source": "/ncbi/:path*", "destination": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/:path*" }
-  ]
-}

@@ -36,6 +36,9 @@ export interface VepResult {
   colocatedIds: string[]
 }
 
+const NCBI = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
+const ALPHAFOLD = 'https://alphafold.ebi.ac.uk'
+
 const timeout = (ms: number) => {
   const c = new AbortController()
   const t = setTimeout(() => c.abort(), ms)
@@ -303,14 +306,14 @@ async function clinvarSearch(
   q: ClinVarQuery,
 ): Promise<{ exact: ClinVarRecord[]; searched: number; rejected: number }> {
   const search = await getJson<any>(
-    `/ncbi/esearch.fcgi?db=clinvar&retmode=json&retmax=50&term=${encodeURIComponent(term)}`,
+    `${NCBI}/esearch.fcgi?db=clinvar&retmode=json&retmax=50&term=${encodeURIComponent(term)}`,
     20000,
   )
   const ids: string[] = search?.esearchresult?.idlist ?? []
   if (!ids.length) return { exact: [], searched: 0, rejected: 0 }
 
   const summary = await getJson<any>(
-    `/ncbi/esummary.fcgi?db=clinvar&retmode=json&id=${ids.slice(0, 50).join(',')}`,
+    `${NCBI}/esummary.fcgi?db=clinvar&retmode=json&id=${ids.slice(0, 50).join(',')}`,
     25000,
   )
   const result = summary?.result
@@ -497,7 +500,7 @@ export async function fetchStructure(model: string, version: number): Promise<st
 
   const t = timeout(45000)
   try {
-    const res = await fetch(`/af/files/${model}-model_v${version}.pdb`, {
+    const res = await fetch(`${ALPHAFOLD}/files/${model}-model_v${version}.pdb`, {
       signal: t.signal,
     })
     if (!res.ok) throw new Error(`Structure unavailable (${res.status})`)

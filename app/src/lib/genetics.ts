@@ -429,7 +429,23 @@ export function analyse(gene: GeneModel, variant: Variant): Consequence {
   while (diverge < limit && refPeptide[diverge] === mutPeptide[diverge]) diverge++
   const residue = diverge + 1
 
-  const nmd = judgeNmd(gene, mutTranslation.stopCodon)
+  // Nonsense-mediated decay only has something to act on when translation now
+  // stops earlier than it should. A missense or silent change still ends at the
+  // normal stop codon, and judging that against the decay rule would describe
+  // the healthy transcript as though something had gone wrong with it.
+  const premature =
+    mutTranslation.stopCodon !== null &&
+    (refTranslation.stopCodon === null || mutTranslation.stopCodon < refTranslation.stopCodon)
+
+  const nmd: NmdVerdict = premature
+    ? judgeNmd(gene, mutTranslation.stopCodon)
+    : {
+        predicted: null,
+        reason:
+          'Translation still ends at the normal stop codon, so there is no premature stop for the cell to detect.',
+        lastJunction: lastExonJunction(gene),
+        distance: null,
+      }
   const base = {
     referenceLength: refPeptide.length,
     mutantLength: mutPeptide.length,

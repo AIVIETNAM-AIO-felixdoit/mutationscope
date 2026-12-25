@@ -15,11 +15,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 // them at NCBI directly for this check.
 const realFetch = globalThis.fetch
 globalThis.fetch = (url, opts) =>
-  realFetch(
-    typeof url === 'string' && url.startsWith('/ncbi')
-      ? url.replace('/ncbi', 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils')
-      : url,
-    {
+  realFetch(url, {
       ...opts,
       headers: {
         ...(opts?.headers ?? {}),
