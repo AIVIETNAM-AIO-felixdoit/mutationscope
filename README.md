@@ -125,6 +125,8 @@ node scripts/verify-clinvar.mjs         # the database matching, including negat
 
 `verify-clinvar.mjs` runs the same sixteen plus two invented variants that should have no record anywhere. All sixteen resolve to the correct ClinVar record, and both invented variants correctly return nothing. The log also reports how many nearby records were rejected for each lookup, which is usually most of them: the HBB sickle cell search returns ten records and keeps one.
 
+The deployed site was also tested from the outside by [ArgosX](https://getargosx.com/) on 26 December 2026, which drove it in a browser and scored it 100 out of 100 with no critical or high findings. That scan covers the public surface of the live app — security headers, exposed secrets, accessibility, page speed — and is an automated assessment, not an accredited audit. Accessibility is checked against WCAG 2 AA with axe-core across all six genes and every kind of variant.
+
 ## Bugs I fixed
 
 The first version of the decay panel ran the 50-55 nucleotide rule on every variant, including those that change one amino acid and leave the stop codon where it was. It would cheerfully report that a healthy transcript "escapes destruction", which is true but meaningless, and it implied a premature stop existed when none did. The rule now only runs when translation genuinely ends earlier than it should.
